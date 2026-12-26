@@ -1,0 +1,11 @@
+{
+ "passed": 215,
+ "total": 215,
+ "failed": 0,
+ "reference_cases": 36,
+ "reference_checks": 144,
+ "term_cases": 14,
+ "term_max_error_min": 6.83,
+ "all_ok": true,
+ "failures": []
+}

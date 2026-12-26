@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#3E0D18">
+<title>2027 정미년 신년운세 · 사주 오행 무료 계산기 — 12띠 운세·월별 흐름·궁합·타로</title>
+<meta name="description" content="2027 정미년(丁未年 · 붉은 양의 해) 신년운세를 무료로 확인하세요. 양력 생년월일로 만세력 사주 연주·월주·일주·시주와 오행 5색 분포, 12띠별 2027 총운, 1~12월 월별 흐름, 띠·오행 궁합과 오늘의 타로 한 장까지 설치 없이 브라우저에서 계산합니다.">
+<meta name="keywords" content="2027 신년운세, 2027 정미년, 정미년 운세, 사주 무료, 만세력, 12띠 운세, 오행, 사주 궁합, 타로 한 장, 붉은 양띠">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://foreverha13-hub.github.io/fortune-2027/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="2027 정미년 신년운세">
+<meta property="og:url" content="https://foreverha13-hub.github.io/fortune-2027/">
+<meta property="og:title" content="2027 정미년 신년운세 · 사주 오행 무료 계산기 — 12띠 · 월별 흐름 · 궁합 · 타로">
+<meta property="og:description" content="양력 생년월일 하나로 2027 정미년 사주 여덟 글자·오행 분포·12띠 운세·월별 흐름·궁합·타로 한 장까지 무료로. 설치 없음, 브라우저에서만 계산합니다.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2027 정미년 신년운세 · 사주 오행 무료 계산기">
+<meta name="twitter:description" content="2027 정미년(붉은 양의 해) 사주·오행·12띠 운세·월별 흐름·궁합·타로 한 장을 무료로 계산해 보세요.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233E0D18'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23E8C27A' font-family='serif'%3E%E6%9C%AA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="saju.js" defer></script>
+<script src="fortune-data.js" defer></script>
+<script src="app.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 정미년 신년운세 · 사주 오행 무료 계산기",
+      "url": "https://foreverha13-hub.github.io/fortune-2027/",
+      "description": "2027 정미년(丁未年 · 붉은 양의 해) 사주 여덟 글자와 오행 분포, 12띠별 총운, 1~12월 월별 흐름, 띠·오행 궁합, 오늘의 타로 한 장을 무료로 계산하는 웹앱. 양력 생년월일 기준, 100% 브라우저 계산.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "웹 브라우저",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": ["만세력 사주 연주·월주·일주·시주 계산", "오행 5색 분포 차트", "12띠별 2027 총운", "2027 월별 흐름 그래프", "띠·오행 궁합", "오늘의 타로 한 장", "결과 카드 이미지 저장"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "2027년은 어떤 해인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2027년은 육십갑자로 44번째 정미(丁未)년으로, 붉은 양의 해입니다. 천간 丁은 붉은색·불의 기운, 지지 未는 양·흙의 기운을 뜻합니다. 사주에서는 입춘(2027년 2월 4일 10시 46분경)부터 새해의 기운이 시작됩니다."}},
+        {"@type": "Question", "name": "사주의 해와 띠는 왜 1월 1일이 아니라 입춘에 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "전통 명리에서는 태양의 황경이 315도가 되는 입춘을 한 해의 시작으로 봅니다. 그래서 1월 1일~입춘 전에 태어난 분은 사주 연주와 띠가 전년(2026년 병오년·말띠)으로 계산됩니다. 이 앱은 입춘 전 출생이면 그 안내를 함께 보여 줍니다."}},
+        {"@type": "Question", "name": "양력만 입력하면 되나요? 음력 생일은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 앱은 양력(태양력) 생년월일만 입력받습니다. 음력 생일은 달력에서 양력으로 변환한 날짜를 넣어 주세요. 태어난 시간을 모르면 ‘모름’을 선택하면 시주를 뺀 여섯 글자로 계산합니다."}},
+        {"@type": "Question", "name": "사주와 2027 운세는 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "연주·월주는 입춘과 12절의 절입 시각, 일주는 2000년 1월 1일 무오일 기준 60갑자 순환, 시주는 2시간 시진과 오서둔으로 계산합니다. 2027 운세는 정미년 未토와 내 띠의 관계(육합·삼합·방합·충·형·해·파)를 바탕으로 재미와 참고를 위해 만들었습니다."}},
+        {"@type": "Question", "name": "계산 결과가 다른 만세력과 몇 분 차이가 날 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "절입 시각은 천문 근사식으로 계산해 한국천문연구원 발표 시각과 ±10분 안팎 차이가 날 수 있습니다. 절입 시각과 몇 분 차이 나는 경계 출생은 공식 만세력으로 한 번 더 확인해 주세요. 시각은 한국 표준시 기준이며 출생지 경도 보정(진태양시)은 하지 않습니다."}},
+        {"@type": "Question", "name": "운세 결과를 어떻게 활용하면 좋나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 콘텐츠는 전통 명리·12띠를 활용한 재미·참고용입니다. 투자·의료·법률·진로 등의 과학적·전문적 조언을 대체하지 않으니, 중요한 결정은 전문가와 상의하세요."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<header class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="hero-kicker">丁未年 · 붉은 양의 해</p>
+    <h1 class="hero-title">2027 정미년<br><span>신년운세 · 사주 오행</span></h1>
+    <p class="hero-sub">양력 생년월일 하나로 만세력 사주 여덟 글자, 오행 5색 분포, 12띠 운세와 월별 흐름을 무료로 계산해 드려요.</p>
+    <ul class="hero-chips" aria-label="주요 기능">
+      <li>60갑자 만세력</li>
+      <li>오행 분포 차트</li>
+      <li>12띠 총운</li>
+      <li>월별 흐름</li>
+      <li>궁합 · 타로</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="운세 메뉴" role="tablist">
+  <div class="wrap tabs-inner">
+    <button type="button" class="tab is-active" id="tab-fortune" role="tab" aria-selected="true" aria-controls="panel-fortune" data-tab="fortune">내 운세</button>
+    <button type="button" class="tab" id="tab-zodiac" role="tab" aria-selected="false" aria-controls="panel-zodiac" data-tab="zodiac">12띠 총운</button>
+    <button type="button" class="tab" id="tab-monthly" role="tab" aria-selected="false" aria-controls="panel-monthly" data-tab="monthly">월별 흐름</button>
+    <button type="button" class="tab" id="tab-love" role="tab" aria-selected="false" aria-controls="panel-love" data-tab="love">궁합·타로</button>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+
+  <!-- ================= TAB 1 : 내 2027 신년운세 ================= -->
+  <section class="panel is-active" id="panel-fortune" role="tabpanel" aria-labelledby="tab-fortune">
+    <div class="card form-card">
+      <h2 class="card-title">내 사주로 보는 2027 신년운세</h2>
+      <p class="card-note">양력 생년월일 기준 · 입력한 정보는 서버로 보내지 않고 이 브라우저 안에서만 계산해요.</p>
+      <form id="fortune-form" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">이름 또는 닉네임 <em>(선택)</em></span>
+            <input type="text" id="in-name" name="name" maxlength="20" placeholder="예: 윤수" autocomplete="nickname">
+          </label>
+          <label class="field">
+            <span class="field-label">양력 생년월일 <em>(필수)</em></span>
+            <input type="date" id="in-birth" name="birth" min="1950-01-01" max="2027-12-31" required aria-required="true">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">태어난 시간</span>
+            <select id="in-hour" name="hour">
+              <option value="unknown" selected>모름 (시주 제외 · 여섯 글자)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">성별 <em>(참고용)</em></span>
+            <select id="in-gender" name="gender">
+              <option value="none" selected>선택 안 함</option>
+              <option value="f">여성</option>
+              <option value="m">남성</option>
+            </select>
+          </label>
+        </div>
+        <p class="form-msg" id="form-msg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-gold btn-big" id="btn-fortune">내 2027 운세 보기</button>
+        <p class="form-fine">음력 생일은 양력으로 변환한 날짜를 넣어 주세요. 입춘(2월 4일경) 전 출생은 전년 띠로 계산되며 결과에 안내가 표시됩니다.</p>
+      </form>
+    </div>
+
+    <div id="fortune-result" class="result" hidden>
+      <div class="card result-head">
+        <div class="result-head-top">
+          <div>
+            <p class="eyebrow">2027 丁未年 신년운세</p>
+            <h2 class="result-title" id="res-title">이름님의 2027 정미년</h2>
+          </div>
+          <div class="zodiac-badge" id="res-zodiac" aria-label="띠"></div>
+        </div>
+        <p class="result-lead" id="res-lead"></p>
+        <div class="pillars" id="res-pillars" aria-label="사주 네 기둥"></div>
+        <p class="pillar-note" id="res-pillar-note"></p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">오행 5색 분포</h3>
+        <p class="card-note" id="elem-note"></p>
+        <div class="elem-bars" id="res-elements"></div>
+        <p class="elem-tip" id="elem-tip"></p>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">2027 정미년 총운</h3>
+        <div class="total-row">
+          <div class="score-ring" id="res-total-ring" aria-label="총운 점수"><span id="res-total">–</span><small>점</small></div>
+          <div class="total-text">
+            <p class="total-key" id="res-keyword"></p>
+            <p class="total-sum" id="res-summary"></p>
+          </div>
+        </div>
+        <p class="dm-line" id="res-dmline"></p>
+        <div class="subscores" id="res-subs"></div>
+        <div class="caution-box" id="res-caution"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">2027 행운 아이템</h3>
+        <div class="lucky-grid" id="res-lucky"></div>
+        <div class="result-actions">
+          <button type="button" class="btn btn-gold" id="btn-save-card">결과 카드 이미지 저장</button>
+          <button type="button" class="btn btn-outline" id="btn-copy">복사해서 카톡 공유</button>
+        </div>
+        <p class="copy-msg" id="copy-msg" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- MONETIZE-KIT8 : 8호 디지털 상품 카드 (래피드 판매 URL 은 배포 단계에서 연결) -->
+      <aside class="card kit-card" id="kit8-card" data-kit="8">
+        <p class="kit-tag">8호 디지털 상품 · 출시 예정</p>
+        <h3 class="kit-title">2027 정미년 12개월 상세 사주·운세 워크북 키트</h3>
+        <p class="kit-desc">12띠별 상·하반기와 월별 운세 상세표, 오행 성향 가이드, 새해 목표·소비·인간관계·휴식 워크시트, 2027 행운 체크리스트와 엑셀 트래커까지 담은 A4 워크북 키트를 준비하고 있어요.</p>
+        <p class="kit-meta">예정 판매가 12,900원 · PDF 32쪽 이상 + 엑셀 4시트 · 판매 페이지는 준비되는 대로 이 자리에 연결됩니다.</p>
+      </aside>
+    </div>
+
+    <div class="card info-card" id="about-saju">
+      <h3 class="card-title">2027 정미년, 이렇게 계산했어요</h3>
+      <ul class="info-list">
+        <li><b>연주</b> 입춘(태양 황경 315°) 시각으로 전환 — 2027년은 2월 4일 10시 46분경 입춘, 그 전 출생은 2026년 병오년(말띠)으로 계산</li>
+        <li><b>월주</b> 12절(입춘·경칩·청명…소한) 절입 시각 기준, 연간에 따른 오호둔(五虎遁)</li>
+        <li><b>일주</b> 2000년 1월 1일 무오일(戊午日) 기준 60갑자 순환</li>
+        <li><b>시주</b> 2시간 시진(자시 23:00~01:00)과 오서둔(五鼠遁), 시간을 모르면 제외한 여섯 글자</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2 : 12띠별 2027 총운 ================= -->
+  <section class="panel" id="panel-zodiac" role="tabpanel" aria-labelledby="tab-zodiac" hidden>
+    <div class="section-head">
+      <h2 class="section-title">12띠별 2027 정미년 총운</h2>
+      <p class="section-sub">띠를 누르면 상·하반기 운세, 월별 흐름, 잘 맞는 띠와 조심할 달을 자세히 볼 수 있어요.</p>
+    </div>
+    <div class="zodiac-grid" id="zodiac-grid"></div>
+    <div class="card zodiac-detail" id="zodiac-detail" hidden>
+      <div class="zd-head">
+        <div class="zd-badge" id="zd-badge"></div>
+        <div>
+          <h3 class="zd-title" id="zd-title"></h3>
+          <p class="zd-meta" id="zd-meta"></p>
+        </div>
+        <div class="zd-score" id="zd-score"></div>
+      </div>
+      <p class="zd-summary" id="zd-summary"></p>
+      <div class="zd-halves" id="zd-halves"></div>
+      <div class="subscores" id="zd-subs"></div>
+      <div class="zd-chart-wrap">
+        <h4 class="mini-title">월별 흐름 (1~12월)</h4>
+        <div class="month-chart" id="zd-chart"></div>
+      </div>
+      <div class="zd-grid2">
+        <div class="zd-box" id="zd-match"></div>
+        <div class="zd-box" id="zd-caution"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3 : 2027 월별 흐름 ================= -->
+  <section class="panel" id="panel-monthly" role="tabpanel" aria-labelledby="tab-monthly" hidden>
+    <div class="section-head">
+      <h2 class="section-title">2027 월별 흐름 (1~12월)</h2>
+      <p class="section-sub">내 띠(또는 태어난 해) 기준으로 1월부터 12월까지의 월운 그래프와 한 줄 실행 팁이에요.</p>
+    </div>
+    <div class="card form-card">
+      <label class="field field-inline">
+        <span class="field-label">띠 선택</span>
+        <select id="month-zodiac"></select>
+      </label>
+      <p class="form-fine" id="month-hint">내 운세 탭에서 생년월일을 입력하면 내 띠로 자동으로 맞춰 드려요.</p>
+    </div>
+    <div class="card">
+      <div class="month-chart month-chart-lg" id="monthly-chart" aria-label="2027 월별 운세 그래프"></div>
+      <div class="month-rows" id="monthly-rows"></div>
+    </div>
+    <div class="card info-card">
+      <h3 class="card-title">2027년 월건(절기 기준)</h3>
+      <p class="card-note">1월은 1월 5일 소한 전까지 병오년 경자월이고 이후 신축월이에요. 2월 4일 입춘부터 정미년이 시작됩니다. 아래 월건은 각 달 15일 정오 기준입니다.</p>
+      <div class="gz-strip" id="month-ganzhi-strip"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4 : 궁합 & 오늘의 타로 ================= -->
+  <section class="panel" id="panel-love" role="tabpanel" aria-labelledby="tab-love" hidden>
+    <div class="section-head">
+      <h2 class="section-title">2027 띠·오행 궁합 &amp; 오늘의 한 장 타로</h2>
+      <p class="section-sub">두 사람의 생년월일로 보는 2027 궁합과, 하루 한 장 뽑는 타로 조언이에요.</p>
+    </div>
+
+    <div class="card" id="love-card">
+      <h3 class="card-title">① 2027 띠·오행 궁합</h3>
+      <form id="love-form" novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">첫 번째 사람 이름 <em>(선택)</em></span>
+            <input type="text" id="love-name-a" maxlength="16" placeholder="예: 나">
+          </label>
+          <label class="field">
+            <span class="field-label">첫 번째 사람 양력 생년월일</span>
+            <input type="date" id="love-birth-a" min="1950-01-01" max="2027-12-31" required>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">두 번째 사람 이름 <em>(선택)</em></span>
+            <input type="text" id="love-name-b" maxlength="16" placeholder="예: 짝꿍">
+          </label>
+          <label class="field">
+            <span class="field-label">두 번째 사람 양력 생년월일</span>
+            <input type="date" id="love-birth-b" min="1950-01-01" max="2027-12-31" required>
+          </label>
+        </div>
+        <p class="form-msg" id="love-msg" role="alert" hidden></p>
+        <button type="submit" class="btn btn-gold btn-big" id="btn-love">궁합 보기</button>
+      </form>
+      <div id="love-result" class="love-result" hidden></div>
+    </div>
+
+    <div class="card tarot-card" id="tarot-card">
+      <h3 class="card-title">② 오늘의 한 장 타로</h3>
+      <p class="card-note">카드를 눌러 뒤집어 보세요. 카드는 하루에 한 장, 이 브라우저에만 저장돼요.</p>
+      <div class="tarot-stage">
+        <button type="button" class="tarot-flip" id="tarot-flip" aria-label="타로 카드 뒤집기" aria-pressed="false">
+          <span class="tarot-inner">
+            <span class="tarot-face tarot-back" id="tarot-back"></span>
+            <span class="tarot-face tarot-front" id="tarot-front"></span>
+          </span>
+        </button>
+        <div class="tarot-info" id="tarot-info" aria-live="polite">
+          <p class="tarot-hint" id="tarot-hint">카드를 눌러 오늘의 한 장을 뽑아 보세요.</p>
+        </div>
+      </div>
+      <p class="tarot-note" id="tarot-date"></p>
+    </div>
+  </section>
+
+  <section class="card faq-card" aria-labelledby="faq-title">
+    <h2 class="card-title" id="faq-title">자주 묻는 질문</h2>
+    <div id="faq-list"></div>
+  </section>
+
+  <!-- MONETIZE-RELATED : 기존 무료 웹앱 5종 · 래피드 6·7호 -->
+  <section class="card related-card" aria-labelledby="related-title">
+    <h2 class="card-title" id="related-title">함께 써 보면 좋은 무료 웹앱</h2>
+    <div class="related-grid">
+      <a class="related-item" href="https://foreverha13-hub.github.io/salary-tax-calc/">
+        <span class="related-ico" aria-hidden="true">₩</span>
+        <span><b>연말정산·2027 실수령액 계산기</b><small>월급 실수령액·연말정산 환급·카드 황금비율</small></span>
+      </a>
+      <a class="related-item" href="https://foreverha13-hub.github.io/baby-benefit-2027/">
+        <span class="related-ico" aria-hidden="true">👶</span>
+        <span><b>2027 출산·육아 지원금 계산기</b><small>아이맞이지원금·아동기본수당·월별 입금 달력</small></span>
+      </a>
+      <a class="related-item" href="https://foreverha13-hub.github.io/business-plan-psst/">
+        <span class="related-ico" aria-hidden="true">📄</span>
+        <span><b>2027 PSST 사업계획서 작성기</b><small>질문형 초안·자금·BEP 계산·A4 PDF 인쇄</small></span>
+      </a>
+      <a class="related-item" href="https://foreverha13-hub.github.io/seasonal-table/">
+        <span class="related-ico" aria-hidden="true">🍽</span>
+        <span><b>건강 제철 밥상</b><small>월별 제철 재료와 레시피</small></span>
+      </a>
+      <a class="related-item" href="https://foreverha13-hub.github.io/pokemon-card-price-Public-/">
+        <span class="related-ico" aria-hidden="true">🃏</span>
+        <span><b>포켓몬 카드 시세 도감</b><small>카드 시세·도감·수집 체크</small></span>
+      </a>
+    </div>
+    <h3 class="related-sub">신년 준비에 좋은 유료 키트 (래피드)</h3>
+    <div class="related-grid">
+      <a class="related-item related-paid" href="https://www.latpeed.com/products/mv6gS">
+        <span class="related-ico" aria-hidden="true">💼</span>
+        <span><b>2027 PSST 사업계획서 실전 가이드 엑셀 키트</b><small>29,000원 · 래피드에서 판매 중</small></span>
+      </a>
+      <a class="related-item related-paid" href="https://www.latpeed.com/products/Ig5kh">
+        <span class="related-ico" aria-hidden="true">🧾</span>
+        <span><b>2027 출산 지원금 실전 가이드 엑셀 키트</b><small>19,000원 · 래피드에서 판매 중</small></span>
+      </a>
+    </div>
+    <p class="related-disclaimer">위 링크는 모두 운영자(정윤수)가 직접 만든 무료 웹앱·유료 키트로, 링크를 통해 구매해도 추가 비용은 없습니다.</p>
+    <!-- ADSENSE-SLOT: 방문자가 늘면 이 위치에 Google AdSense 반응형 광고 단위를 넣습니다 (가짜 링크·가짜 광고 없음). -->
+    <!-- COUPANG-SLOT: 쿠팡 파트너스 상품 링크는 승인·대가성 문구 확인 후 이 자리에 배치합니다. -->
+  </section>
+
+  <section class="disclaimer" id="disclaimer" aria-label="면책 안내">
+    <p><b>면책 안내</b> — 이 콘텐츠는 전통 명리·12띠를 활용한 재미·참고용 콘텐츠이며, 투자·의료·법률·진로 등의 과학적·전문적 조언을 대체하지 않습니다. 사주 계산은 양력 기준이며 절입 시각은 천문 근사식으로 계산해 공식 만세력과 몇 분 차이가 날 수 있습니다. 입력한 생년월일·시간은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-brand">2027 정미년 신년운세 · 사주 오행 무료 계산기</p>
+    <p class="footer-meta">만든 사람 정윤수 · 기준일 2026-12-26 · 외부 API·CDN 없이 브라우저에서만 계산 · © 정윤수</p>
+  </div>
+</footer>
+
+<canvas id="result-canvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+</body>
+</html>
