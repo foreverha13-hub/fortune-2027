@@ -176,12 +176,12 @@ main { padding-top: 6px; padding-bottom: 30px; }
 .pillar-note { margin-top: 10px; font-size: 13.5px; color: var(--gray); }
 
 .elem-bars { margin-top: 14px; display: grid; gap: 10px; }
-.elem-row { display: grid; grid-template-columns: 74px 1fr 46px; align-items: center; gap: 10px; }
+.elem-row { display: grid; grid-template-columns: 74px 1fr 64px; align-items: center; gap: 10px; }
 .elem-name { font-weight: 800; color: var(--wine); font-size: 15px; }
 .elem-name small { font-weight: 600; color: var(--gray); font-size: 12px; }
 .elem-track { height: 18px; background: #F1E7D4; border-radius: 999px; overflow: hidden; }
 .elem-fill { height: 100%; border-radius: 999px; min-width: 6px; transition: width .5s ease; }
-.elem-count { font-weight: 800; font-size: 14px; color: var(--ink); text-align: right; }
+.elem-count { font-weight: 800; font-size: 14px; color: var(--ink); text-align: right; white-space: nowrap; }
 .elem-tip { margin-top: 12px; font-size: 14.5px; color: var(--gray); }
 .e-fill-木 { background: linear-gradient(90deg, #3E9B6B, #2E7D5B); }
 .e-fill-火 { background: linear-gradient(90deg, #E0684C, #C8452F); }
