@@ -6,7 +6,7 @@ Playwright(Chromium) E2E 검증 — 2027 정미년 신년운세·사주 웹앱 (
 1) 만세력 엔진(JS) ↔ 외부 만세력 기준표 36건(연·월·일·시 144항목) + 절입 시각 14건(±10분) 대조
 2) 모바일(390×844)
    - 4탭 전환 · 폼 검증 · 사주 4기둥 · 오행 분포 · 총운/세부 점수 · 행운 아이템 · 입춘 전 안내
-   - 결과 카드 PNG 저장(download) · 클립보드 복사 · 면책 · 8호 키트 자리 · 크로스링크 5종 · 래피드 2종
+   - 결과 카드 PNG 저장(download) · 클립보드 복사 · 면책 · 8호 키트 판매 카드 · 크로스링크 5종 · 래피드 3종
    - 12띠 카드 12개 · 상세 · 월별 그래프 · 월별 12행 · 월건 · 궁합 · 타로 뒤집기/하루 1장 유지/새로고침 유지
 3) 데스크톱(1280×800) · JSON-LD · meta · robots/sitemap/.nojekyll · 금지 문구 0
 4) 콘솔 오류 0 · pageerror 0 · 외부 네트워크 요청 0 · 가로 넘침 0
@@ -48,7 +48,7 @@ APPS = [
     "https://foreverha13-hub.github.io/pokemon-card-price-Public-/",
     "https://foreverha13-hub.github.io/baby-benefit-2027/",
 ]
-LATPEED = ["https://www.latpeed.com/products/mv6gS", "https://www.latpeed.com/products/Ig5kh"]
+LATPEED = ["https://www.latpeed.com/products/mv6gS", "https://www.latpeed.com/products/Ig5kh", "https://www.latpeed.com/products/Qaato"]
 ALLOWED = set(APPS) | set(LATPEED)
 DISCLAIMER = "전통 명리·12띠를 활용한 재미·참고용 콘텐츠이며, 투자·의료·법률·진로 등의 과학적·전문적 조언을 대체하지 않습니다."
 FORBIDDEN = ["무조건", "100% 확정", "100% 지급", "반드시 지급", "보장합니다", "확정 보장", "확실히 받", "무조건 받"]
@@ -229,7 +229,7 @@ def main():
         check("모바일: 행운 아이템 4종(색·숫자·방향·이달 키워드)", all(x in lucky_txt for x in ["행운의 색", "행운의 숫자", "행운의 방향", "월의 키워드", "그린·청록", "동쪽"]), lucky_txt.replace("\n", " | "))
         num_expected = "%d · %d" % ((16 % 9) + 1, (((16 * 7 + 3) % 9) + 1))
         check("모바일: 행운의 숫자 = %s" % num_expected, num_expected in lucky_txt, lucky_txt.replace("\n", " | "))
-        check("모바일: 8호 키트 자리(출시 예정·12,900원·href 없음)", page.locator("#kit8-card").count() == 1 and "출시 예정" in txt(page, "#kit8-card") and "12,900원" in txt(page, "#kit8-card") and page.locator("#kit8-card a").count() == 0, "")
+        check("모바일: 8호 키트 판매 카드(12,900원 · 래피드 Qaato 링크)", page.locator("#kit8-card").count() == 1 and "12,900원" in txt(page, "#kit8-card") and page.locator('#kit8-card a[href="https://www.latpeed.com/products/Qaato"]').count() == 1 and "출시 예정" not in txt(page, "#kit8-card"), "")
         check("모바일: 면책 문구 상시 표시", DISCLAIMER in txt(page, "#disclaimer"), txt(page, "#disclaimer")[:120])
 
         # 스크린샷 1: 모바일 결과
@@ -358,7 +358,7 @@ def main():
         # 링크 검사
         hrefs = page.evaluate("() => Array.from(document.querySelectorAll('a[href^=\"http\"]')).map(a => a.href)")
         ext = [h for h in hrefs if h not in ALLOWED]
-        check("모바일: 외부 링크는 허용 목록만 (크로스링크 5 · 래피드 2)", not ext and all(a in hrefs for a in APPS) and all(l in hrefs for l in LATPEED), ext)
+        check("모바일: 외부 링크는 허용 목록만 (크로스링크 5 · 래피드 3)", not ext and all(a in hrefs for a in APPS) and all(l in hrefs for l in LATPEED), ext)
         body_text = page.inner_text("body")
         found_forb = [w for w in FORBIDDEN if w in body_text]
         check("모바일: 과장·보장 문구 0건", not found_forb, found_forb)
@@ -391,6 +391,7 @@ def main():
             ogImage: (document.querySelector('meta[property="og:image"]') || {}).content || '',
             tw: (document.querySelector('meta[name="twitter:card"]') || {}).content || '',
             robots: (document.querySelector('meta[name=robots]') || {}).content || '',
+            gsc: (document.querySelector('meta[name="google-site-verification"]') || {}).content || '',
             ld: Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s => s.textContent).join('')
         })""")
         check("데스크톱: title에 2027 정미년·신년운세", "2027 정미년" in meta["title"] and "신년운세" in meta["title"], meta["title"])
@@ -398,6 +399,8 @@ def main():
         check("데스크톱: canonical URL", meta["canonical"] == WEBAPP, meta["canonical"])
         check("데스크톱: og:title · twitter:card", bool(meta["ogTitle"]) and meta["tw"] in ("summary", "summary_large_image"), meta["tw"])
         check("데스크톱: robots index,follow", meta["robots"] == "index,follow", meta["robots"])
+        check("데스크톱: google-site-verification 메타", meta["gsc"] == "mv__CUnzqFUcFL1ciuEWTpu5w4YwCf8nHWPSEFSsvF4", meta["gsc"])
+        check("데스크톱: google275d23a89fcadc84.html 파일", os.path.exists(os.path.join(BASE, "google275d23a89fcadc84.html")), "")
         check("데스크톱: JSON-LD WebApplication + FAQPage(6문)", '"WebApplication"' in meta["ld"] and '"FAQPage"' in meta["ld"] and meta["ld"].count('"Question"') == 6, meta["ld"].count('"Question"'))
         ld_json = json.loads(meta["ld"])
         check("데스크톱: JSON-LD 파싱 OK · @graph 2개", isinstance(ld_json, dict) and len(ld_json.get("@graph", [])) == 2, "")
@@ -409,7 +412,7 @@ def main():
         check("데스크톱: sitemap.xml URL", "<loc>" + WEBAPP + "</loc>" in sm and "<urlset" in sm, sm[:120])
         check("데스크톱: .nojekyll 존재", os.path.exists(os.path.join(BASE, ".nojekyll")), "")
         check("데스크톱: FAQ details 6개", page.locator("#faq-list details").count() == 6, page.locator("#faq-list details").count())
-        check("데스크톱: 크로스링크 5종·래피드 2종 표시", all(page.locator('a[href="%s"]' % a).count() >= 1 for a in APPS + LATPEED), "")
+        check("데스크톱: 크로스링크 5종·래피드 3종 표시", all(page.locator('a[href="%s"]' % a).count() >= 1 for a in APPS + LATPEED), "")
 
         # 데스크톱에서도 내 운세 동작
         page.fill("#in-birth", "1984-02-05")

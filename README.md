@@ -2,8 +2,9 @@
 
 2027 정미년(丁未年 · 붉은 양의 해) 신년운세·사주를 설치 없이 브라우저에서 무료로 계산하는 정적 웹앱입니다. 외부 API·CDN·폰트 요청이 0건이며, 입력한 생년월일은 서버로 전송되지 않습니다.
 
-- 공개 주소(예정): `https://foreverha13-hub.github.io/fortune-2027/`
-- 저장소(예정): `foreverha13-hub/fortune-2027` · GitHub Pages `main / (root)` · `.nojekyll` 포함
+- 공개 주소: `https://foreverha13-hub.github.io/fortune-2027/`
+- 저장소: `foreverha13-hub/fortune-2027` · GitHub Pages `main / (root)` · `.nojekyll` 포함
+- Google Search Console 속성(URL 접두어) · 소유확인 메타: `<meta name="google-site-verification" content="mv__CUnzqFUcFL1ciuEWTpu5w4YwCf8nHWPSEFSsvF4">` · 루트 `google275d23a89fcadc84.html`
 - 기준일: 2026-12-26 · 만든 사람: 정윤수
 
 ## 파일 구성
@@ -37,7 +38,7 @@
 ## 검증 결과 (2026-12-26)
 
 - `tests/verify_saju.py` — **215/215 통과**. 외부 만세력 기준표 **36건**(연·월·일·시 144항목, sajuchord·datedb·밑줄사주·DoLink·saju-rok) 100% 일치, KASI 절입 14건 최대 오차 6.8분, 60일 순환·JDN 공식·입춘 경계·오행 합계·월건·관계 검사 통과.
-- `tests/e2e_verify.py` — **95/95 통과**.
+- `tests/e2e_verify.py` — **97/97 통과** (2026-12-27 배포·8호 링크·GSC 메타 반영 후 재실행).
   - JS 엔진이 같은 기준표 36건(144항목)과 절입 14건을 모두 통과.
   - 모바일: 빈 입력 오류, 1990-05-15 14시 → 庚午·辛巳·庚辰·癸未 / 일간 庚(金) / 오행 金3·火2·土2·水1·木0 / 총운 97 / 재물 95·직장 97·건강 88·애정 95 / 행운 색 "그린·청록"·숫자 "8 · 8"·방향 "동쪽", 2027-01-20 입춘 전 → 말띠+안내, 2027-02-04 12시 → 양띠, 시간 모름 6글자.
   - 결과 카드 PNG 다운로드(1080×1350, 50KB 이상, `2027_신년운세_윤수.png`) · 클립보드 공유 문구 · 12띠 카드 12개·상세(말 95점·양 잘 맞음·7월 좋은 달·1·12월 조심) · 월별 그래프 12개·행 12개·월건 12개 · 궁합(말×양=육합) · 타로 뒤집기·하루 1장·새로고침 유지.
@@ -57,15 +58,15 @@ python3 ../kmong-products/08-fortune-2027-kit/build/make_webdata.py
 
 ## 수익화 자리
 
-- 결과 화면 하단 `#kit8-card` — **8호 디지털 상품** 「2027 정미년 12개월 상세 사주·운세 워크북 키트」 "출시 예정" 카드. 래피드 판매 URL은 배포·등록 단계에서 이 카드에 연결합니다(현재 가짜 링크 없음, href 0개).
+- 결과 화면 하단 `#kit8-card` — **8호 디지털 상품** 「2027 정미년 사주 오행 워크북 PDF 키트」 판매 카드(12,900원 · PDF 37쪽 + 엑셀 4시트 + README) · 래피드 `https://www.latpeed.com/products/Qaato` "지금 바로 받기" 링크.
 - 하단 "함께 써 보면 좋은 무료 웹앱" — 기존 무료 웹앱 5종(연말정산·출산지원금·PSST·제철밥상·포켓몬 카드) 크로스링크.
 - "신년 준비에 좋은 유료 키트 (래피드)" — 6호 `https://www.latpeed.com/products/mv6gS`(29,000원), 7호 `https://www.latpeed.com/products/Ig5kh`(19,000원). 운영자 본인 상품 안내 문구 포함.
 - `index.html` 주석 `ADSENSE-SLOT` · `COUPANG-SLOT` — 방문자가 늘면 Google AdSense 반응형 광고, 쿠팡 파트너스 링크(대가성 문구 포함)를 넣을 자리. 가짜 링크·가짜 광고 없음.
 - 면책 문구(`#disclaimer`) 항상 표시: "전통 명리·12띠를 활용한 재미·참고용 콘텐츠이며, 투자·의료·법률·진로 등의 과학적·전문적 조언을 대체하지 않습니다."
 
-## 배포 메모 (다음 단계)
+## 배포·검색 등록 메모
 
-1. 사용자가 `https://github.com/new` 에서 `fortune-2027` (Public) 저장소 생성 → Pickle GitHub 앱 설정(`196019681`)에 저장소 추가 → `git remote add origin` 후 `main` push → Pages `main / (root)` 활성화.
-2. 라이브 배포 후 별도 라이브 검증(HTTP 200 · 4탭 · 외부 요청 0)을 실행합니다.
-3. 8호 키트를 래피드에 등록하면 `#kit8-card` 에 실제 판매 URL·가격을 연결합니다.
+1. 저장소 `fortune-2027`(Public) 생성 → Pickle GitHub 앱 설정(`196019681`)에 저장소 추가 → `main` push → Pages `main / (root)` 활성화 완료(2026-12-27).
+2. 라이브 검증: `tests/live_verify.py` (HTTP 200 · 라이브 DOM · 4탭 · `#kit8-card` Qaato 링크 · 외부 요청 0 · 콘솔 오류 0 · 스크린샷 `live_mobile.png`·`live_desktop.png`).
+3. Google Search Console(foreverha13@gmail.com) — URL 접두어 속성 등록 · 소유 확인 · `/sitemap.xml` 제출 · 홈 색인 생성 요청 완료(2026-12-27).
 4. 2027년 2월 4일 입춘 전후로 `index.html` 의 "2027 입춘 2월 4일 10시 46분경" 문구가 맞는지 한 번 더 확인합니다.
