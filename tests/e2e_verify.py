@@ -49,7 +49,8 @@ APPS = [
     "https://foreverha13-hub.github.io/baby-benefit-2027/",
 ]
 LATPEED = ["https://www.latpeed.com/products/mv6gS", "https://www.latpeed.com/products/Ig5kh", "https://www.latpeed.com/products/Qaato"]
-ALLOWED = set(APPS) | set(LATPEED)
+KMONG_KIT8 = "https://kmong.com/gig/998021"  # 8호 크몽 병행 판매
+ALLOWED = set(APPS) | set(LATPEED) | {KMONG_KIT8}
 DISCLAIMER = "전통 명리·12띠를 활용한 재미·참고용 콘텐츠이며, 투자·의료·법률·진로 등의 과학적·전문적 조언을 대체하지 않습니다."
 FORBIDDEN = ["무조건", "100% 확정", "100% 지급", "반드시 지급", "보장합니다", "확정 보장", "확실히 받", "무조건 받"]
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -230,6 +231,8 @@ def main():
         num_expected = "%d · %d" % ((16 % 9) + 1, (((16 * 7 + 3) % 9) + 1))
         check("모바일: 행운의 숫자 = %s" % num_expected, num_expected in lucky_txt, lucky_txt.replace("\n", " | "))
         check("모바일: 8호 키트 판매 카드(12,900원 · 래피드 Qaato 링크)", page.locator("#kit8-card").count() == 1 and "12,900원" in txt(page, "#kit8-card") and page.locator('#kit8-card a[href="https://www.latpeed.com/products/Qaato"]').count() == 1 and "출시 예정" not in txt(page, "#kit8-card"), "")
+        km8 = page.locator('#kit8-card a[href="%s"]' % KMONG_KIT8)
+        check("모바일: 8호 크몽 병행 버튼(#998021 · 13,000원 · 새 창 · noopener)", km8.count() == 1 and "13,000원" in txt(page, "#kit8-card") and "크몽에서도 받기" in txt(page, "#kit8-card") and km8.get_attribute("target") == "_blank" and "noopener" in (km8.get_attribute("rel") or ""), km8.count())
         check("모바일: 면책 문구 상시 표시", DISCLAIMER in txt(page, "#disclaimer"), txt(page, "#disclaimer")[:120])
 
         # 스크린샷 1: 모바일 결과
@@ -358,7 +361,7 @@ def main():
         # 링크 검사
         hrefs = page.evaluate("() => Array.from(document.querySelectorAll('a[href^=\"http\"]')).map(a => a.href)")
         ext = [h for h in hrefs if h not in ALLOWED]
-        check("모바일: 외부 링크는 허용 목록만 (크로스링크 5 · 래피드 3)", not ext and all(a in hrefs for a in APPS) and all(l in hrefs for l in LATPEED), ext)
+        check("모바일: 외부 링크는 허용 목록만 (크로스링크 5 · 래피드 3 · 크몽 1)", not ext and all(a in hrefs for a in APPS) and all(l in hrefs for l in LATPEED) and KMONG_KIT8 in hrefs, ext)
         body_text = page.inner_text("body")
         found_forb = [w for w in FORBIDDEN if w in body_text]
         check("모바일: 과장·보장 문구 0건", not found_forb, found_forb)
@@ -412,7 +415,7 @@ def main():
         check("데스크톱: sitemap.xml URL", "<loc>" + WEBAPP + "</loc>" in sm and "<urlset" in sm, sm[:120])
         check("데스크톱: .nojekyll 존재", os.path.exists(os.path.join(BASE, ".nojekyll")), "")
         check("데스크톱: FAQ details 6개", page.locator("#faq-list details").count() == 6, page.locator("#faq-list details").count())
-        check("데스크톱: 크로스링크 5종·래피드 3종 표시", all(page.locator('a[href="%s"]' % a).count() >= 1 for a in APPS + LATPEED), "")
+        check("데스크톱: 크로스링크 5종·래피드 3종·크몽 1종 표시", all(page.locator('a[href="%s"]' % a).count() >= 1 for a in APPS + LATPEED + [KMONG_KIT8]), "")
 
         # 데스크톱에서도 내 운세 동작
         page.fill("#in-birth", "1984-02-05")

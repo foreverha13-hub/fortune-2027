@@ -24,6 +24,7 @@ from playwright.sync_api import sync_playwright
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "https://foreverha13-hub.github.io/fortune-2027/"
 QAATO = "https://www.latpeed.com/products/Qaato"
+KMONG_KIT8 = "https://kmong.com/gig/998021"
 GSC_META = "mv__CUnzqFUcFL1ciuEWTpu5w4YwCf8nHWPSEFSsvF4"
 GSC_FILE = "google275d23a89fcadc84.html"
 DISCLAIMER = "전통 명리·12띠를 활용한 재미·참고용 콘텐츠이며, 투자·의료·법률·진로 등의 과학적·전문적 조언을 대체하지 않습니다."
@@ -82,6 +83,7 @@ def main():
         check("라이브 HTML: GSC 소유확인 메타", ('name="google-site-verification" content="%s"' % GSC_META) in html, "")
         check("라이브 HTML: canonical URL", '<link rel="canonical" href="%s">' % LIVE in html, "")
         check("라이브 HTML: #kit8-card Qaato 링크", ('href="%s"' % QAATO) in html, "")
+        check("라이브 HTML: #kit8-card 크몽 병행 링크(#998021)", ('href="%s"' % KMONG_KIT8) in html, "")
         check("라이브 HTML: 면책 문구", DISCLAIMER in html, "")
     except Exception as e:  # noqa
         check("라이브 HTML 확인", False, e)
@@ -137,6 +139,8 @@ def main():
         href = page.get_attribute("#kit8-card a", "href")
         check("라이브 모바일: #kit8-card 링크 클릭 대상 = Qaato", href == QAATO, href)
         check("라이브 모바일: #kit8-card 링크 target=_blank · rel noopener", page.get_attribute("#kit8-card a", "target") == "_blank" and "noopener" in (page.get_attribute("#kit8-card a", "rel") or ""), "")
+        km8 = page.locator('#kit8-card a[href="%s"]' % KMONG_KIT8)
+        check("라이브 모바일: #kit8-card 크몽 병행 버튼(#998021 · 13,000원 · 새 창)", km8.count() == 1 and "13,000원" in kit and "크몽에서도 받기" in kit and km8.get_attribute("target") == "_blank" and "noopener" in (km8.get_attribute("rel") or ""), km8.count())
         check("라이브 모바일: 면책 문구 상시 표시", DISCLAIMER in txt(page, "#disclaimer"), txt(page, "#disclaimer")[:80])
 
         page.click("#tab-zodiac"); page.wait_for_timeout(300)
@@ -171,6 +175,7 @@ def main():
         dp.wait_for_timeout(500)
         check("라이브 데스크톱: 결과 표시 · 총운", dp.locator("#fortune-result").is_visible() and txt(dp, "#res-total").isdigit(), txt(dp, "#res-total"))
         check("라이브 데스크톱: #kit8-card 링크 Qaato", dp.get_attribute("#kit8-card a", "href") == QAATO, dp.get_attribute("#kit8-card a", "href"))
+        check("라이브 데스크톱: #kit8-card 크몽 병행 링크 #998021", dp.locator('#kit8-card a[href="%s"]' % KMONG_KIT8).count() == 1, "")
         scroll_to(dp, "#fortune-result", extra=20)
         dp.screenshot(path=os.path.join(BASE, "live_desktop.png"))
         sw = dp.evaluate("() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)")

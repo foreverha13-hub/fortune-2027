@@ -38,7 +38,7 @@
 ## 검증 결과 (2026-12-26)
 
 - `tests/verify_saju.py` — **215/215 통과**. 외부 만세력 기준표 **36건**(연·월·일·시 144항목, sajuchord·datedb·밑줄사주·DoLink·saju-rok) 100% 일치, KASI 절입 14건 최대 오차 6.8분, 60일 순환·JDN 공식·입춘 경계·오행 합계·월건·관계 검사 통과.
-- `tests/e2e_verify.py` — **97/97 통과** (2026-12-27 배포·8호 링크·GSC 메타 반영 후 재실행).
+- `tests/e2e_verify.py` — **98/98 통과** (2026-12-31 8호 크몽 병행 버튼 #998021 추가 후 재실행).
   - JS 엔진이 같은 기준표 36건(144항목)과 절입 14건을 모두 통과.
   - 모바일: 빈 입력 오류, 1990-05-15 14시 → 庚午·辛巳·庚辰·癸未 / 일간 庚(金) / 오행 金3·火2·土2·水1·木0 / 총운 97 / 재물 95·직장 97·건강 88·애정 95 / 행운 색 "그린·청록"·숫자 "8 · 8"·방향 "동쪽", 2027-01-20 입춘 전 → 말띠+안내, 2027-02-04 12시 → 양띠, 시간 모름 6글자.
   - 결과 카드 PNG 다운로드(1080×1350, 50KB 이상, `2027_신년운세_윤수.png`) · 클립보드 공유 문구 · 12띠 카드 12개·상세(말 95점·양 잘 맞음·7월 좋은 달·1·12월 조심) · 월별 그래프 12개·행 12개·월건 12개 · 궁합(말×양=육합) · 타로 뒤집기·하루 1장·새로고침 유지.
@@ -58,7 +58,7 @@ python3 ../kmong-products/08-fortune-2027-kit/build/make_webdata.py
 
 ## 수익화 자리
 
-- 결과 화면 하단 `#kit8-card` — **8호 디지털 상품** 「2027 정미년 사주 오행 워크북 PDF 키트」 판매 카드(12,900원 · PDF 37쪽 + 엑셀 4시트 + README) · 래피드 `https://www.latpeed.com/products/Qaato` "지금 바로 받기" 링크.
+- 결과 화면 하단 `#kit8-card` — **8호 디지털 상품** 「2027 정미년 사주 오행 워크북 PDF 키트」 판매 카드(12,900원 · PDF 37쪽 + 엑셀 4시트 + README) · 래피드 `https://www.latpeed.com/products/Qaato` "지금 바로 받기" 링크 + 크몽 병행 `https://kmong.com/gig/998021`(13,000원, 1,000원 단위 가격 제약) "같은 키트 크몽에서도 받기" 버튼(2026-12-31 승인).
 - 하단 "함께 써 보면 좋은 무료 웹앱" — 기존 무료 웹앱 5종(연말정산·출산지원금·PSST·제철밥상·포켓몬 카드) 크로스링크.
 - "신년 준비에 좋은 유료 키트 (래피드)" — 6호 `https://www.latpeed.com/products/mv6gS`(29,000원), 7호 `https://www.latpeed.com/products/Ig5kh`(19,000원). 운영자 본인 상품 안내 문구 포함.
 - `index.html` 주석 `ADSENSE-SLOT` · `COUPANG-SLOT` — 방문자가 늘면 Google AdSense 반응형 광고, 쿠팡 파트너스 링크(대가성 문구 포함)를 넣을 자리. 가짜 링크·가짜 광고 없음.
@@ -67,6 +67,6 @@ python3 ../kmong-products/08-fortune-2027-kit/build/make_webdata.py
 ## 배포·검색 등록 메모
 
 1. 저장소 `fortune-2027`(Public) 생성 → Pickle GitHub 앱 설정(`196019681`)에 저장소 추가 → `main` push → Pages `main / (root)` 활성화 완료(2026-12-27).
-2. 라이브 검증: `tests/live_verify.py` (HTTP 200 · 라이브 DOM · 4탭 · `#kit8-card` Qaato 링크 · 외부 요청 0 · 콘솔 오류 0 · 스크린샷 `live_mobile.png`·`live_desktop.png`).
+2. 라이브 검증: `tests/live_verify.py` (HTTP 200 · 라이브 DOM · 4탭 · `#kit8-card` Qaato·크몽 #998021 링크 · 외부 요청 0 · 콘솔 오류 0 · 스크린샷 `live_mobile.png`·`live_desktop.png`).
 3. Google Search Console(foreverha13@gmail.com) — URL 접두어 속성 등록 · 소유 확인 · `/sitemap.xml` 제출 · 홈 색인 생성 요청 완료(2026-12-27).
 4. 2027년 2월 4일 입춘 전후로 `index.html` 의 "2027 입춘 2월 4일 10시 46분경" 문구가 맞는지 한 번 더 확인합니다.
